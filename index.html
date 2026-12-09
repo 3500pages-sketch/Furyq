@@ -1,11 +1,369 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <title>Мой сайт</title>
-</head>
-<body>
-  <h1>Привет! Мой сайт работает.</h1>
-  <p>Это моя первая страница на GitHub Pages.</p>
-</body>
-</html>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Furyq</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/*
+  Layout: single-column editorial scroll — hero with live chat mock,
+  feature grid, screenshot gallery (dark/light), changelog, download card.
+*/
+:root{
+  --bg:#f6f5fa; --surface:#ffffff; --surface-2:#edeaf6; --border:#ddd7ec;
+  --fg:#1c1a28; --fg-dim:#5b5770;
+  --accent:#d6198f; --accent-2:#5b3df0;
+  --hero-bg:#171427; --hero-fg:#f3f1fb; --hero-dim:#b2abd1;
+  --mono:#2a2740;
+  --radius:16px;
+  --font-display:'Space Grotesk',sans-serif;
+  --font-body:'Inter',sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121018; --surface:#1a1726; --surface-2:#211d33; --border:#332d4d;
+    --fg:#f1eefb; --fg-dim:#aaa3c4;
+    --accent:#ff57b4; --accent-2:#8f7bff;
+    --hero-bg:#0c0a16; --hero-fg:#f3f1fb; --hero-dim:#9d95bf;
+    --mono:#dcd8ee;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121018; --surface:#1a1726; --surface-2:#211d33; --border:#332d4d;
+  --fg:#f1eefb; --fg-dim:#aaa3c4;
+  --accent:#ff57b4; --accent-2:#8f7bff;
+  --hero-bg:#0c0a16; --hero-fg:#f3f1fb; --hero-dim:#9d95bf;
+  --mono:#dcd8ee;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--fg);
+  font-family:var(--font-body); font-size:16px; line-height:1.55;
+}
+h1,h2,h3{font-family:var(--font-display); text-wrap:balance; margin:0}
+p{margin:0}
+a{color:inherit}
+.gutter{padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px))}
+.wrap{max-width:1060px; margin:0 auto}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky; top:env(safe-area-inset-top,0px); z-index:10;
+  display:flex; align-items:center; justify-content:space-between;
+  padding-block:14px; background:color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter:blur(10px); border-bottom:1px solid var(--border);
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.brand{display:flex; align-items:center; gap:10px; font-family:var(--font-display); font-weight:700; font-size:1.05rem}
+.brand img{width:28px; height:28px; border-radius:7px; image-rendering:pixelated}
+.navlinks{display:flex; gap:22px; font-size:.92rem; color:var(--fg-dim)}
+.navlinks a{text-decoration:none}
+.navlinks a:hover{color:var(--fg)}
+@media (max-width:560px){.navlinks{display:none}}
+
+/* ---------- hero ---------- */
+.hero{
+  background:
+    radial-gradient(900px 500px at 15% -10%, color-mix(in srgb, var(--accent) 35%, transparent), transparent 60%),
+    radial-gradient(700px 500px at 110% 10%, color-mix(in srgb, var(--accent-2) 35%, transparent), transparent 60%),
+    var(--hero-bg);
+  color:var(--hero-fg);
+  margin-top:calc(-1 * env(safe-area-inset-top,0px));
+  padding-top:calc(env(safe-area-inset-top,0px) + 64px);
+  padding-bottom:72px;
+}
+.hero-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:48px; align-items:center}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr}}
+.eyebrow{
+  display:inline-flex; align-items:center; gap:8px; font-size:.8rem; letter-spacing:.06em;
+  text-transform:uppercase; color:var(--hero-dim); border:1px solid color-mix(in srgb, var(--hero-fg) 25%, transparent);
+  padding:5px 12px; border-radius:999px;
+}
+.eyebrow .dot{width:6px; height:6px; border-radius:50%; background:#4ade80; box-shadow:0 0 0 3px color-mix(in srgb,#4ade80 25%, transparent)}
+.hero h1{font-size:clamp(2.4rem, 5.5vw, 3.6rem); margin-top:18px; line-height:1.04}
+.hero h1 em{font-style:normal; background:linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip:text; background-clip:text; color:transparent}
+.hero p.lead{margin-top:18px; max-width:46ch; color:var(--hero-dim); font-size:1.08rem}
+.cta-row{display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; align-items:center}
+.btn{
+  font-family:var(--font-body); font-weight:600; font-size:.95rem; border:none; cursor:pointer;
+  border-radius:11px; padding:13px 22px; display:inline-flex; align-items:center; gap:9px;
+}
+.btn-primary{background:linear-gradient(90deg, var(--accent), var(--accent-2)); color:#fff}
+.btn-primary:hover{filter:brightness(1.08)}
+.btn-ghost{background:transparent; color:var(--hero-fg); border:1px solid color-mix(in srgb, var(--hero-fg) 30%, transparent)}
+.btn-ghost:hover{background:color-mix(in srgb, var(--hero-fg) 10%, transparent)}
+.btn[disabled]{opacity:.55; cursor:not-allowed}
+.hero-note{font-size:.8rem; color:var(--hero-dim); margin-top:10px}
+
+/* phone mock */
+.phone{
+  background:#0f0d1b; border-radius:22px; border:1px solid #2c2744; padding:10px;
+  box-shadow:0 30px 70px -20px rgba(0,0,0,.6); transform:rotate(1.2deg);
+  max-width:340px; margin-inline:auto;
+}
+.phone img{display:block; width:100%; border-radius:14px}
+
+/* ---------- section shell ---------- */
+section{padding-block:76px}
+.section-head{max-width:640px; margin-bottom:40px}
+.kicker{font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); font-weight:700}
+.section-head h2{font-size:clamp(1.7rem,3.4vw,2.3rem); margin-top:10px}
+.section-head p{color:var(--fg-dim); margin-top:12px; font-size:1.02rem}
+
+/* ---------- features ---------- */
+.features{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+@media (max-width:860px){.features{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.features{grid-template-columns:1fr}}
+.feature{
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+  padding:22px; display:flex; flex-direction:column; gap:10px; min-width:0;
+}
+.feature .ico{
+  width:38px; height:38px; border-radius:10px; display:flex; align-items:center; justify-content:center;
+  background:color-mix(in srgb, var(--accent) 16%, transparent); color:var(--accent); flex-shrink:0;
+}
+.feature h3{font-size:1.03rem}
+.feature p{color:var(--fg-dim); font-size:.92rem}
+
+/* ---------- gallery ---------- */
+.gal-tabs{display:flex; gap:8px; margin-bottom:18px}
+.gal-tab{
+  font-family:var(--font-body); font-size:.86rem; font-weight:600; padding:8px 16px; border-radius:999px;
+  border:1px solid var(--border); background:var(--surface); color:var(--fg-dim); cursor:pointer;
+}
+.gal-tab[aria-selected="true"]{background:var(--fg); color:var(--bg); border-color:var(--fg)}
+.gal-frame{
+  border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; background:var(--surface-2);
+}
+.gal-frame img{display:block; width:100%; height:auto}
+.gal-frame img[hidden]{display:none}
+
+/* ---------- changelog ---------- */
+.changelog{
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+  padding:30px; display:flex; flex-direction:column; gap:22px; min-width:0;
+}
+.cl-head{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap}
+.cl-ver{font-family:var(--font-display); font-size:1.3rem}
+.cl-badge{
+  font-size:.75rem; font-weight:700; letter-spacing:.03em; padding:4px 10px; border-radius:999px;
+  background:color-mix(in srgb, var(--accent) 18%, transparent); color:var(--accent);
+}
+.cl-list{display:flex; flex-direction:column; gap:14px}
+.cl-item{display:flex; gap:12px}
+.cl-item .tag{
+  flex-shrink:0; font-size:.68rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
+  padding:3px 8px; border-radius:6px; height:fit-content; margin-top:2px;
+}
+.tag-new{background:color-mix(in srgb,#4ade80 20%, transparent); color:#1b9d55}
+.tag-fix{background:color-mix(in srgb,#f59e0b 20%, transparent); color:#b4760a}
+.tag-sec{background:color-mix(in srgb, var(--accent-2) 20%, transparent); color:var(--accent-2)}
+:root[data-theme="dark"] .tag-new, @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tag-new{color:#4ade80}}
+.cl-item p{color:var(--fg)}
+.cl-item span.sub{color:var(--fg-dim); font-size:.88rem}
+.cl-foot{font-size:.85rem; color:var(--fg-dim); border-top:1px dashed var(--border); padding-top:16px}
+
+/* ---------- download card ---------- */
+.dl-card{
+  background:var(--hero-bg); color:var(--hero-fg); border-radius:20px; padding:44px;
+  display:grid; grid-template-columns:1.2fr .8fr; gap:32px; align-items:center;
+  background-image:radial-gradient(600px 300px at 90% 0%, color-mix(in srgb, var(--accent-2) 30%, transparent), transparent 70%);
+}
+@media (max-width:760px){.dl-card{grid-template-columns:1fr}}
+.dl-card h2{font-size:1.7rem}
+.dl-card p{color:var(--hero-dim); margin-top:10px}
+.dl-box{
+  background:color-mix(in srgb, var(--hero-fg) 7%, transparent); border:1px solid color-mix(in srgb, var(--hero-fg) 18%, transparent);
+  border-radius:14px; padding:20px; display:flex; flex-direction:column; gap:12px; min-width:0;
+}
+.dl-row{display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:.88rem; color:var(--hero-dim)}
+code.hash{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-variant-numeric:tabular-nums; font-size:.82rem}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--border); padding-block:30px; color:var(--fg-dim); font-size:.86rem}
+.foot-row{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap}
+.toast{
+  position:fixed; left:50%; bottom:max(22px, env(safe-area-inset-bottom,0px)); transform:translateX(-50%) translateY(20px);
+  background:var(--fg); color:var(--bg); padding:11px 18px; border-radius:10px; font-size:.88rem;
+  opacity:0; pointer-events:none; transition:opacity .25s ease, transform .25s ease; z-index:50; white-space:nowrap;
+}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+</style>
+
+<div class="topbar gutter">
+  <div class="brand"><img src="icon.png" alt=""> Furyq</div>
+  <nav class="navlinks">
+    <a href="#features">Возможности</a>
+    <a href="#screens">Скриншоты</a>
+    <a href="#changelog">Обновления</a>
+    <a href="#download">Скачать</a>
+  </nav>
+</div>
+
+<section class="hero gutter">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><span class="dot"></span> Сборка Furyq_v2_1_1_0 · в разработке</span>
+      <h1>Переписка,<br>которую <em>никто</em><br>кроме вас не прочитает.</h1>
+      <p class="lead">Furyq — мессенджер с end-to-end шифрованием на эллиптических кривых: сервер и все, кто его слушает, видят только зашифрованный поток. Свой протокол, свой сервер, без чужих облаков.</p>
+      <div class="cta-row">
+        <button class="btn btn-primary" id="dlBtn">⬇ Скачать для Windows</button>
+        <a class="btn btn-ghost" href="#features">Что внутри →</a>
+      </div>
+      <p class="hero-note">Сборка клиента ещё готовится — кнопка подпишет вас на уведомление, когда файл появится.</p>
+    </div>
+    <div class="phone">
+      <img src="screenshot-dark.png" alt="Furyq, тёмная тема">
+    </div>
+  </div>
+</section>
+
+<section class="gutter" id="features">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Возможности</div>
+      <h2>Не просто чат поверх TCP</h2>
+      <p>Под капотом — свой бинарный протокол с подтверждённой подлинностью ключей собеседника, а не просто «шифрование по заявлению».</p>
+    </div>
+    <div class="features">
+      <div class="feature">
+        <div class="ico">🔐</div>
+        <h3>E2E-шифрование</h3>
+        <p>ECDH-обмен ключами + цифровые подписи на каждое сообщение. Сервер видит только зашифрованные конверты.</p>
+      </div>
+      <div class="feature">
+        <div class="ico">🧬</div>
+        <h3>Отпечатки ключей</h3>
+        <p>Если ключ собеседника вдруг меняется, Furyq прямо предупреждает об этом, а не молча принимает новый.</p>
+      </div>
+      <div class="feature">
+        <div class="ico">📎</div>
+        <h3>Файлы и картинки</h3>
+        <p>Перетащите файл в окно чата или вставьте скриншот из буфера — передача идёт частями, с проверкой на обрыв.</p>
+      </div>
+      <div class="feature">
+        <div class="ico">🛰️</div>
+        <h3>TLS-соединение</h3>
+        <p>Канал до сервера сам по себе защищён TLS, поверх которого уже работает отдельный слой шифрования сообщений.</p>
+      </div>
+      <div class="feature">
+        <div class="ico">🗞️</div>
+        <h3>Канал новостей</h3>
+        <p>Furyq News приходит прямо в список чатов — автоматически, без лишних действий.</p>
+      </div>
+      <div class="feature">
+        <div class="ico">🖥️</div>
+        <h3>Свой сервер</h3>
+        <p>Один TCP-сервер, адрес задаётся вручную или конфигом — никакой привязки к стороннему мессенджер-провайдеру.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gutter" id="screens" style="background:var(--surface-2)">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Интерфейс</div>
+      <h2>Тёмная и светлая тема</h2>
+      <p>Переключается в один клик — ниже то же окно в обоих вариантах.</p>
+    </div>
+    <div class="gal-tabs" role="tablist">
+      <button class="gal-tab" role="tab" aria-selected="true" data-show="dark">Тёмная</button>
+      <button class="gal-tab" role="tab" aria-selected="false" data-show="light">Светлая</button>
+    </div>
+    <div class="gal-frame">
+      <img src="screenshot-dark.png" alt="Furyq, тёмная тема" data-img="dark">
+      <img src="screenshot-light.png" alt="Furyq, светлая тема" data-img="light" hidden>
+    </div>
+  </div>
+</section>
+
+<section class="gutter" id="changelog">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Обновления</div>
+      <h2>Что в текущей сборке</h2>
+      <p>Furyq активно пишется — список будет пополняться по мере выхода новых версий.</p>
+    </div>
+    <div class="changelog">
+      <div class="cl-head">
+        <div class="cl-ver">Furyq v2.1.1.0</div>
+        <span class="cl-badge">ТЕКУЩАЯ СБОРКА</span>
+      </div>
+      <div class="cl-list">
+        <div class="cl-item">
+          <span class="tag tag-sec">Безопасность</span>
+          <div><p>Проверка отпечатка ключа собеседника при первом сообщении и при его смене.</p></div>
+        </div>
+        <div class="cl-item">
+          <span class="tag tag-new">Ново</span>
+          <div><p>Отправка файлов и изображений по чанкам с контролем сборки на другой стороне.</p></div>
+        </div>
+        <div class="cl-item">
+          <span class="tag tag-new">Ново</span>
+          <div><p>Вставка скриншота из буфера обмена прямо в чат.</p></div>
+        </div>
+        <div class="cl-item">
+          <span class="tag tag-fix">Исправлено</span>
+          <div><p>Переподключение и внятные системные сообщения вместо тихого обрыва соединения.</p></div>
+        </div>
+      </div>
+      <div class="cl-foot">Полный список изменений по версиям появится здесь, когда накопится история релизов.</div>
+    </div>
+  </div>
+</section>
+
+<section class="gutter" id="download">
+  <div class="wrap">
+    <div class="dl-card">
+      <div>
+        <h2>Готовы попробовать?</h2>
+        <p>Windows-клиент (.NET, WinForms). Сборка публикуется — файл появится здесь первым.</p>
+      </div>
+      <div class="dl-box">
+        <div class="dl-row"><span>Версия</span><code class="hash">v2.1.1.0</code></div>
+        <div class="dl-row"><span>Платформа</span><span>Windows</span></div>
+        <button class="btn btn-primary" id="dlBtn2">⬇ Скачать Furyq</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="gutter">
+  <div class="wrap foot-row">
+    <span>© Furyq — независимый проект, не связан с другими мессенджерами.</span>
+    <span>Сделано на .NET</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Файл клиента скоро появится — заходите позже</div>
+
+<script>
+(function(){
+  try{
+    document.querySelectorAll('.gal-tab').forEach(function(tab){
+      tab.addEventListener('click', function(){
+        document.querySelectorAll('.gal-tab').forEach(function(t){ t.setAttribute('aria-selected','false'); });
+        tab.setAttribute('aria-selected','true');
+        var show = tab.getAttribute('data-show');
+        document.querySelectorAll('[data-img]').forEach(function(img){
+          img.hidden = img.getAttribute('data-img') !== show;
+        });
+      });
+    });
+  }catch(e){}
+
+  function toast(){
+    var t = document.getElementById('toast');
+    if(!t) return;
+    t.classList.add('show');
+    clearTimeout(window.__furyqToastTimer);
+    window.__furyqToastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2600);
+  }
+  ['dlBtn','dlBtn2'].forEach(function(id){
+    var b = document.getElementById(id);
+    if(b) b.addEventListener('click', toast);
+  });
+})();
+</script>
+
+</body></html>
